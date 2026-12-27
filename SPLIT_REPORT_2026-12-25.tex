@@ -1,0 +1,32 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{AurPackages: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA OwnAurRepos (prefijo OAR) - original: ~/code/minervarr/ownAurRepos (remoto minervarr/ownAurRepos)
+==============================================================
+1. ARBOL Y CONTEOS (1 commit "initial import", autor nava)
+src_OwnAurRepos   (badged-bin/{PKGBUILD,.SRCINFO,.gitignore}, shader-slang-git-nerio-original/{PKGBUILD,.SRCINFO,.gitignore} - 6 ficheros)
+doc_OwnAurRepos   (AGENTS.md, CLAUDE.md->AGENTS.md - 2 ficheros)
+test_OwnAurRepos  (CMakeLists.txt, tests/srcinfo_check.py, .gitignore - 3 ficheros)
+Original: 7 ficheros rastreados: 6 de recetas AUR + git_wrapper (binario, EXCLUIDO). El original NO tenia documentacion: doc_ solo tiene el AGENTS.md nuevo (no se invento README).
+
+2. DECISIONES
+- Las recetas (PKGBUILD/.SRCINFO) son el empaquetado: van a src_. El .gitignore de badged-bin ('*' con excepciones) se conserva tal cual.
+- LICENSE: no existe en el original; no se invento. Licencias declaradas dentro de cada PKGBUILD (MIT upstream).
+- shader-slang-git-nerio-original lleva cabecera de OTRO mantenedor (Chris Zhang): es copia de una receta de terceros; badged-bin empaqueta el proyecto de terceros jfernandez/badged. Se conservan literales; a confirmar si deben ir en un repo propio.
+- CMake test_: OAR_SRC_DIR (FATAL_ERROR si falta badged-bin/PKGBUILD, probado), OAR_DOC_DIR (aviso).
+
+3. TABLA DE PRUEBAS
+LINEA BASE (_scratch/orig_OwnAurRepos): sin tests. Comprobaciones: bash -n de ambos PKGBUILD rc 0; `makepkg --printsrcinfo` == .SRCINFO en ambos.
+REPARTO: ctest aur_recipes_srcinfo (misma comprobacion, 1 test NUEVO) Passed x3 (~1 s). Sin diferencias.
+NO comprobado: makepkg -s real (descarga y compila Slang; no se hizo), validez de la URL/sha256 en linea.
+
+4. CAMBIOS EN ORIGINAL/CONSUMIDORES: ninguno requerido. Quien clone para subir a AUR debe copiar la carpeta de cada paquete (cada una es un repo AUR distinto).
+5. NO CLASIFICADO: scratch en _scratch/{orig_OwnAurRepos,b_OwnAurRepos*,bf_OwnAurRepos}.
+
+\end{Verbatim}
+\end{document}
